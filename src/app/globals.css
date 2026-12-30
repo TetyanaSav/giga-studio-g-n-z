@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 43% 97%;
+    --foreground: 220 18% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 18% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 18% 15%;
+    --primary: 201 88% 28%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 38 45% 90%;
+    --secondary-foreground: 220 18% 20%;
+    --muted: 40 33% 93%;
+    --muted-foreground: 218 14% 35%;
+    --accent: 199 85% 40%;
+    --accent-foreground: 220 25% 15%;
+    --destructive: 0 72% 38%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 38 25% 86%;
+    --input: 38 25% 86%;
+    --ring: 201 88% 32%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 4.8% 26.1%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .section {
+    padding-block: clamp(3rem, 8vw, 5.5rem);
+  }
+
+  .display-h1 {
+    font-size: clamp(32px, 9vw, 56px);
+    line-height: 1.08;
+  }
+
+  .display-phone {
+    font-size: clamp(28px, 7vw, 44px);
+    line-height: 1.15;
+  }
+
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 font-semibold;
+    min-height: 48px;
+    padding: 14px 24px;
+    font-size: 16px;
+    line-height: 1.2;
+    border-radius: 12px;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .btn-cta-primary {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .btn-cta-primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+
+  .btn-cta-outline {
+    @apply border border-input bg-card text-foreground;
+  }
+
+  .btn-cta-outline:hover {
+    @apply bg-secondary;
+  }
+
+  .btn-cta-primary:focus-visible,
+  .btn-cta-outline:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .link-pill {
+    @apply inline-flex items-center justify-center rounded-full border border-accent/40 bg-accent/10 px-6 font-semibold text-primary;
+    min-height: 44px;
+    padding-block: 10px;
+    font-size: 16px;
+    line-height: 1.2;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .link-pill:hover {
+    @apply bg-accent/20;
+  }
+
+  .link-pill:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn-cta {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-cta {
+    width: 100%;
+  }
+}
+
+@media (min-width: 480px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 6rem;
+  }
+}
